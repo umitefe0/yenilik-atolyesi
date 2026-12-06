@@ -137,6 +137,18 @@ Toplam: 0/30 ceza | Rozet: Çelişki Ustası
 - `test/`: ağsız Minitest testleri.
 - `AGENTS.md`, `CLAUDE.md → AGENTS.md`: geliştirme kuralları.
 
-**Canlı doğrulama:** Hazırlama ortamında API anahtarı mevcut olmadığından gerçek OpenRouter Decider isteği henüz çalıştırılmadı. Teslimden önce kendi anahtarınızla `ruby yenilik.rb` üzerinden bir tam tur çalıştırın. Ağsız testlerin geçmesi, canlı kimlik doğrulamasının veya servis erişiminin doğrulandığı anlamına gelmez.
+**Canlı doğrulama (6 Aralık 2026):** Yerel ortam değişkenindeki anahtarla `ruby yenilik.rb` giriş noktası üzerinden üç gerçek OpenRouter Decisions isteği çalıştırıldı. Yanıttaki model kimliği `perplexity/pplx-decider-v1.3-20261112`; istenen ücretsiz model `perplexity/pplx-decider-v1.3:free` idi. Niyet → problem → çelişki → çözüm → karne akışı başarıyla tamamlandı.
+
+Senaryo: Her istekte yeniden hesaplanan raporların gecikmesi; sonuçları RAM'de tutmanın bellek maliyeti; sınırlı kapasite ve TTL önerisi. Bu kontrollü akış testi çözümü niyet içinde açıkça belirtir; bağımsız model doğruluk değerlendirmesi değildir. Terminal girdisinde sırasıyla `1`, `1`, `1`, `h` kullanıldı.
+
+| Adım | Modelin en güçlü adayı | Olasılık | API süresi |
+| --- | --- | --- | --- |
+| Problem | Yavaş yanıt / yüksek gecikme | %99.0 | 757.3 ms |
+| Çelişki | Bellek / kaynak tüketimi artar | %73.4 | 446.5 ms |
+| Çözüm | Sınırlı önbellek + TTL | %99.9 | 437.7 ms |
+
+Gerçek terminal sonucu: `Toplam: 0/30 ceza | Rozet: Çelişki Ustası`. Bunlar tek turda ölçülen değerlerdir; gelecekteki süre veya model doğruluğu garantisi değildir. Anahtar kayda veya repoya eklenmedi.
+
+**Canlı fail-closed kontrolü:** Yazılımla ilgisiz bir çorba seçimi sorusunda model `%95.2 other` döndürdü (547.1 ms). Kullanıcı da `other` seçti. Program tek karar çağrısından sonra durdu, `PUANLANMADI` ve `FAIL-CLOSED` gösterdi; çözüm çağrısı ve rozet üretmedi.
 
 Windows'ta sembolik bağları korumak için Developer Mode açıkken `git -c core.symlinks=true clone REPO_URL` kullanın. Repo içinde CLAUDE.md Git sembolik bağ modunda tutulur. Bireysel ödev için kodu ve araştırmayı okuyup kendi kararlarınızı açıklayabilecek şekilde gözden geçirin.
