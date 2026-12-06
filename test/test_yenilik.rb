@@ -66,6 +66,8 @@ class YenilikTest < Minitest::Test
     client = Yenilik::Client.new(key: 'unit-test-placeholder', transport: transport)
     result = client.decide(state: { 'intent' => 'Yavaş uygulama' }, question: 'Problem?', options: options)
     assert_equal 'choice', captured.dig('questions', 'decision', 'type')
+    assert_equal 'perplexity/pplx-decider-v1.3:free', captured.fetch('model')
+    assert_equal 'https://openrouter.ai/api/alpha/decisions', Yenilik::Client::ENDPOINT.to_s
     assert_equal options, captured.dig('questions', 'decision', 'criteria')
     assert_equal 'Yavaş uygulama', captured.dig('state', 'intent')
     refute captured.to_s.include?('unit-test-placeholder')

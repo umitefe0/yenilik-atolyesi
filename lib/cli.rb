@@ -9,8 +9,8 @@ module Yenilik
     end
 
     def run
-      @output.puts 'YENİLİK ATÖLYESİ | İnsan × Jev × TRIZ'
-      @output.puts 'Niyetiniz Jev API’ye gönderilir. Model görüşü doğru cevap garantisi değildir.'
+      @output.puts 'YENİLİK ATÖLYESİ | İnsan × Decider (ücretsiz) × TRIZ'
+      @output.puts 'Niyetiniz OpenRouter üzerinden Perplexity karar modeline gönderilir. Model görüşü doğru cevap garantisi değildir.'
       loop do
         round
         break unless ask('Yeni senaryo? [e/H]').downcase == 'e'

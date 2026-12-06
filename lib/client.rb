@@ -9,12 +9,13 @@ module Yenilik
   Decision = Data.define(:probabilities, :choice, :confidence, :elapsed_ms, :model)
 
   class Client
-    ENDPOINT = URI('https://api.typesafe.ai/v1/systemone')
+    ENDPOINT = URI('https://openrouter.ai/api/alpha/decisions')
+    MODEL = 'perplexity/pplx-decider-v1.3:free'
 
-    def initialize(key: ENV.fetch('TYPESAFE_API_KEY'), model: ENV.fetch('JEV_MODEL', 'jev-latest'), transport: nil)
-      raise Error, 'TYPESAFE_API_KEY boş olamaz.' if key.strip.empty?
+    def initialize(key: ENV.fetch('OPENROUTER_API_KEY'), transport: nil)
+      raise Error, 'OPENROUTER_API_KEY boş olamaz.' if key.strip.empty?
 
-      @key, @model = key, model
+      @key, @model = key, MODEL
       @transport = transport || method(:post)
     end
 
@@ -30,13 +31,13 @@ module Yenilik
       started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
       status, body = @transport.call(JSON.generate(payload))
       elapsed = (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started) * 1000
-      raise Error, "Jev HTTP #{status}: tur puanlanmadı; anahtar, bakiye veya servis durumunu kontrol edin." unless status.to_i == 200
+      raise Error, "Decision API HTTP #{status}: tur puanlanmadı; anahtar, ücretsiz kota veya servis durumunu kontrol edin." unless status.to_i == 200
 
       parse(body, options, elapsed)
     rescue JSON::ParserError, KeyError, TypeError, NoMethodError
-      raise Error, 'Jev yanıt şeması geçersiz; tur puanlanmadı.'
+      raise Error, 'Decision API yanıt şeması geçersiz; tur puanlanmadı.'
     rescue Timeout::Error, SocketError, SystemCallError, IOError, OpenSSL::SSL::SSLError
-      raise Error, 'Jev bağlantısı başarısız veya zaman aşımı; tur puanlanmadı.'
+      raise Error, 'Decision API bağlantısı başarısız veya zaman aşımı; tur puanlanmadı.'
     end
 
     private
@@ -68,7 +69,7 @@ module Yenilik
               probabilities.key?(choice) && probabilities.fetch(choice) == probabilities.values.max &&
               confidence.is_a?(Numeric) && confidence.finite? && confidence.between?(0, 1) &&
               data.fetch('model').is_a?(String) && !data.fetch('model').empty?
-      raise Error, 'Jev olasılık dağılımı geçersiz; tur puanlanmadı.' unless valid
+      raise Error, 'Decision API olasılık dağılımı geçersiz; tur puanlanmadı.' unless valid
 
       Decision.new(probabilities: probabilities.freeze, choice: choice, confidence: confidence,
                    elapsed_ms: elapsed, model: data.fetch('model'))

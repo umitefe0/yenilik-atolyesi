@@ -8,7 +8,7 @@ if $PROGRAM_NAME == __FILE__
   begin
     Yenilik::CLI.new(client: Yenilik::Client.new).run
   rescue KeyError
-    warn 'TYPESAFE_API_KEY eksik. Anahtarı ortam değişkeni olarak tanımlayın (README).'
+    warn 'OPENROUTER_API_KEY eksik. Ücretsiz OpenRouter anahtarını ortam değişkeni olarak tanımlayın (README).'
     exit 1
   rescue Yenilik::Error => e
     warn e.message

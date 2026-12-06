@@ -1,33 +1,39 @@
-# Yenilik Atölyesi — İnsan × Jev × TRIZ
+# Yenilik Atölyesi — İnsan × Decision API × TRIZ
 
-Yazılım mühendisliği çelişkilerini keşfetmek için Ruby CLI. Kullanıcı ile gerçek TypeSafe Jev karar modeli aynı adayları değerlendirir; kararlar tur bitene kadar gizlenir. Olasılık farkı ceza puanına dönüşür.
+Yazılım mühendisliği çelişkilerini keşfetmek için Ruby CLI. Kullanıcı ile OpenRouter üzerinden ücretsiz Perplexity Decider V1.3 karar modeli aynı adayları değerlendirir; kararlar tur bitene kadar gizlenir. Olasılık farkı ceza puanına dönüşür.
 
 ## Kurulum ve çalıştırma
 
 Ruby **3.4** gerekir (`.ruby-version`). Uygulama Net::HTTP, URI ve JSON kullanır. Testler Ruby kurulumuyla gelen Minitest'i kullanır; eksikse `gem install minitest` çalıştırın.
 
-1. [TypeSafe konsolundan](https://console.typesafe.ai/) API anahtarı edinin ve hesabın kullanıma açık olduğunu kontrol edin.
+1. [OpenRouter API keys](https://openrouter.ai/keys) sayfasından ücretsiz hesapla anahtar oluşturun. Bakiye yüklemeniz gerekmez.
 2. Anahtarı yalnızca ortam değişkenine tanımlayın. `.env` otomatik yüklenmez. Anahtarı GitHub'a veya sohbete koymayın.
 3. Proje dizininde `ruby yenilik.rb` çalıştırın.
 
 PowerShell 7 — anahtarı komut geçmişine yazmadan:
 
 ```powershell
-$env:TYPESAFE_API_KEY = Read-Host 'TypeSafe API anahtarı' -MaskInput
+$env:OPENROUTER_API_KEY = Read-Host 'OpenRouter API anahtarı' -MaskInput
 ruby yenilik.rb
-Remove-Item Env:TYPESAFE_API_KEY
+Remove-Item Env:OPENROUTER_API_KEY
 ```
 
 Bash:
 
 ```bash
-read -rs -p 'TypeSafe API anahtarı: ' TYPESAFE_API_KEY; echo
-export TYPESAFE_API_KEY
+read -rs -p 'OpenRouter API anahtarı: ' OPENROUTER_API_KEY; echo
+export OPENROUTER_API_KEY
 ruby yenilik.rb
-unset TYPESAFE_API_KEY
+unset OPENROUTER_API_KEY
 ```
 
-Varsayılan model `jev-latest`; hesabınızın desteklediği sürümü sabitlemek için `JEV_MODEL` ortam değişkenini kullanabilirsiniz. Karne gerçek yanıtın model kimliğini gösterir. Niyet ve önceki adımların bağlamı TypeSafe'e gönderilir; uygulama bunları diske kaydetmez.
+Model `perplexity/pplx-decider-v1.3:free` olarak sabittir. İstek `https://openrouter.ai/api/alpha/decisions` adresine gider; ücretli modele otomatik geçiş veya chat completions çağrısı yoktur. Karne yanıtın model kimliğini gösterir. Niyet ve önceki adımların bağlamı OpenRouter üzerinden Perplexity'ye gönderilir; uygulama bunları diske kaydetmez.
+
+### Ücretsiz kullanım sınırı
+
+6 Aralık 2026 tarihinde [model sayfası](https://openrouter.ai/perplexity/pplx-decider-v1.3%3Afree/) modeli ücretsiz bir karar modeli olarak listeliyor. [OpenRouter ücretsiz modeller açıklaması](https://openrouter.ai/collections/free-models/) `:free` modeller için kredi alımının gerekmediğini, ücretsiz hesaplarda 20 istek/dakika ve 50 istek/gün sınırını belirtiyor. Başarısız denemeler de kotadan sayılır. Tam tur üç istek kullanır; diğer kullanım yoksa günlük 16 tam tur sığar. Kota veya servis hatasında uygulama durur, ücretli modele geçmez. Ücretsiz erişim koşulları değişebilir.
+
+Ödev ücretsiz Decision API kullanımına izin verdiği için uygulama Decider kullanır. Aşağıdaki Fortune 500 + Jev araştırması ise ödevin ayrı araştırma şartını karşılamak üzere korunmuştur.
 
 ## Dört adım
 
@@ -72,6 +78,12 @@ Eşlemeler aday üretir, tek doğru çözümü ilan etmez. Önbelleklemenin veri
 
 ### API ve ölçüm kaynakları
 
+- [OpenRouter Decider V1.3 (free)](https://openrouter.ai/perplexity/pplx-decider-v1.3%3Afree/): uygulamada kullanılan model; `state`, `questions`, `choice`, aday olasılıkları.
+- [OpenRouter Decisions API örneği](https://openrouter.ai/blog/tutorials/how-to-use-jev/): ortak karar uç noktası ve HTTP şeması.
+- [Ücretsiz kullanım ve limitler](https://openrouter.ai/collections/free-models/): ücretsiz model varyantları kredi satın alımı gerektirmez.
+
+Aşağıdaki TypeSafe kaynakları araştırmanın Jev kısmına aittir:
+
 - [TypeSafe System One API](https://docs.typesafe.ai/api/system-one): `POST https://api.typesafe.ai/v1/systemone`, Bearer kimlik doğrulama, `state`, `model`, `questions` ve `answers` şeması. Erişim: 6 Aralık 2026.
 - [TypeSafe Choice](https://docs.typesafe.ai/primitives/choice): kapalı aday kümesi, `choice`, `probabilities`, `confidence`. Erişim: 6 Aralık 2026.
 - [TypeSafe model sınırlamaları](https://docs.typesafe.ai/model-jaggedness): model hatasız kabul edilmez.
@@ -84,6 +96,8 @@ Olasılıklar doğrudan karar API'sinden gelir. Bu projenin TRIZ alanında ayrı
 
 ## Testler
 
+Ruby 3.4 ile ağsız testler ve GitHub Actions kullanılır. Canlı API doğrulaması ayrıca gereklidir.
+
 ```bash
 ruby -Itest test/run.rb
 ```
@@ -92,7 +106,7 @@ Testler ağa ve API anahtarına ihtiyaç duymaz. Transport bağımlılığı fak
 
 ## Örnek karne
 
-Aşağıdaki örnek **sentetik test verisidir; canlı Jev çıktısı değildir**. 123.4 ms yalnızca örnek yer tutucudur. Gerçek çalışmada dağılımlar, süreler ve model kimliği API'den gelir.
+Aşağıdaki örnek **sentetik test verisidir; canlı Decider çıktısı değildir**. 123.4 ms yalnızca örnek yer tutucudur. Gerçek çalışmada dağılımlar, süreler ve model kimliği API'den gelir.
 
 ```text
 ADIM 4 — KARNE
@@ -116,13 +130,13 @@ Toplam: 0/30 ceza | Rozet: Çelişki Ustası
 ## Dosyalar ve teslim durumu
 
 - `yenilik.rb`: giriş noktası.
-- `lib/client.rb`: gerçek Jev HTTP istemcisi ve yanıt doğrulama.
+- `lib/client.rb`: ücretsiz OpenRouter Decisions HTTP istemcisi ve yanıt doğrulama.
 - `lib/catalog.rb`: adaylar ve çelişki matrisi.
 - `lib/score.rb`: fail-closed ve puanlama.
 - `lib/cli.rb`: paralel seçim, karne ve çoklu tur.
 - `test/`: ağsız Minitest testleri.
 - `AGENTS.md`, `CLAUDE.md → AGENTS.md`: geliştirme kuralları.
 
-**Canlı doğrulama:** Hazırlama ortamında API anahtarı mevcut olmadığından gerçek Jev isteği henüz çalıştırılmadı. Teslimden önce kendi anahtarınızla `ruby yenilik.rb` üzerinden bir tam tur çalıştırın. Ağsız testlerin geçmesi, canlı kimlik doğrulamasının veya servis erişiminin doğrulandığı anlamına gelmez.
+**Canlı doğrulama:** Hazırlama ortamında API anahtarı mevcut olmadığından gerçek OpenRouter Decider isteği henüz çalıştırılmadı. Teslimden önce kendi anahtarınızla `ruby yenilik.rb` üzerinden bir tam tur çalıştırın. Ağsız testlerin geçmesi, canlı kimlik doğrulamasının veya servis erişiminin doğrulandığı anlamına gelmez.
 
 Windows'ta sembolik bağları korumak için Developer Mode açıkken `git -c core.symlinks=true clone REPO_URL` kullanın. Repo içinde CLAUDE.md Git sembolik bağ modunda tutulur. Bireysel ödev için kodu ve araştırmayı okuyup kendi kararlarınızı açıklayabilecek şekilde gözden geçirin.
