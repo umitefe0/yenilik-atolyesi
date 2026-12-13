@@ -14,20 +14,26 @@
 **Çalıştır:** `ruby uygulama.rb` · **5 koşu:** `ruby uygulama.rb --benchmark` · **Test:** `ruby -Itest test/run.rb`
 
 <!-- MEASUREMENTS_START -->
-**Ölçüm durumu (13 Aralık 2026):** Canlı API denemesi HTTP 401 ile durdu. Yeni anahtar olmadan sonuç üretilemedi. Aşağıdaki beş koşu henüz ölçülmedi; bunlar sonuç değildir.
+**Gerçek API ölçümü — 13 Aralık 2026, 17:37 (Türkiye):** Beş koşu, 40 canlı karar. Model: `perplexity/pplx-decider-v1.3-20261112`. Giriş/OTP ortamı sentetiktir; olasılıklar ve API süreleri gerçek servisten gelmiştir.
 
-| Koşu | Yakalanan saldırı önce / sonra | Meşru giriş adımı önce / sonra | Karar süresi (ms) |
-|---|---|---|---|
-| 1 | Ölçülmedi | Ölçülmedi | Ölçülmedi |
-| 2 | Ölçülmedi | Ölçülmedi | Ölçülmedi |
-| 3 | Ölçülmedi | Ölçülmedi | Ölçülmedi |
-| 4 | Ölçülmedi | Ölçülmedi | Ölçülmedi |
-| 5 | Ölçülmedi | Ölçülmedi | Ölçülmedi |
+| Koşu | Saldırı yakalama önce → sonra | Meşru giriş adımı önce → sonra | Tamamlanan meşru önce → sonra | Yanlış engel / bekleyen sonra | API ort. ms |
+|---|---|---|---|---|---|
+| 1 | 2/3 → 2/3 | 2.00 → 1.20 | 5/5 → 3/5 | 1 / 1 | 439.93 |
+| 2 | 2/3 → 2/3 | 2.00 → 1.20 | 5/5 → 3/5 | 1 / 1 | 416.28 |
+| 3 | 2/3 → 2/3 | 2.00 → 1.20 | 5/5 → 3/5 | 1 / 1 | 419.54 |
+| 4 | 2/3 → 2/3 | 2.00 → 1.20 | 5/5 → 3/5 | 1 / 1 | 425.68 |
+| 5 | 2/3 → 2/3 | 2.00 → 1.20 | 5/5 → 3/5 | 1 / 1 | 437.46 |
+
+**Toplam:** Saldırı yakalama **10/15 (%66,7) → 10/15 (%66,7)**; meşru giriş denemesi başına adım **2,00 → 1,20 (%40 azalma)**. Ancak meşru tamamlama **25/25 → 15/25 (%60)**: 5 yanlış engel ve 5 incelemede bekleyen meşru giriş vardır. Tamamlanan meşru girişlerin adım ortalaması 2,00 → 1,33; aynı kullanıcı alt kümesi değildir. Ortalama gerçek API süresi **427.78 ms**.
+
+**Yorum:** Çelişki tamamen çözülmedi. Daha az adım, düşen tamamlama oranıyla birlikte değerlendirilmelidir. Uyarlamalı politika ele geçirilmiş OTP saldırısını yakalarken tanınan cihazla gizlenen saldırıyı kaçırdı; aynı yakalama oranı aynı saldırıların yakalandığı anlamına gelmez. Hiçbiri seçilen 5 olayda karar uydurulmadı.
+
+[Ham ölçümler ve olay bazında olasılıklar](reports/decider-20261213T143730Z.json) · [Beş koşu tablosu](reports/decider-20261213T143730Z.md)
 <!-- MEASUREMENTS_END -->
 
 ## Yapamadıklarım
 
-- Beş canlı koşu henüz tamamlanmadı: önceki OpenRouter anahtarı HTTP 401 döndü. Sahte sayı eklenmedi.
+- Meşru kullanıcı tamamlama oranındaki düşüş giderilmedi; yanlış engel ve inceleme sonrası kurtarma akışı sonraki geliştirmedir.
 - **Jev ile canlı doğrulama yapılmadı.** Jev istemcisi ağsız test edildi; TypeSafe anahtarı gerekli. Önceki ödevde ücretsiz alternatif kullanılmıştı; yeni uzatma metninin Jev şartını Decider'ın karşıladığını kesin olarak iddia etmiyorum.
 - Gerçek OTP, hesap sistemi veya üretim güvenliği uygulanmadı; giriş/OTP sonuçları sentetik simülasyondur.
 - Eşikler kalibre edilmedi; veri küçük ve elle tasarlanmıştır. Gerçek saldırı tespiti başarısına genellenemez.
@@ -36,7 +42,7 @@
 
 Ruby **3.4** (`.ruby-version`) ve Minitest gerekir. Uygulamada üçüncü parti gem yoktur. Testte Minitest eksikse `gem install minitest`.
 
-Eski sohbette oluşturulan anahtar Windows kullanıcı ortamında kayıtlıysa PowerShell'de:
+Anahtar Windows kullanıcı ortamında kayıtlıysa PowerShell'de:
 
 ```powershell
 $env:OPENROUTER_API_KEY = [Environment]::GetEnvironmentVariable('OPENROUTER_API_KEY', 'User')
@@ -70,6 +76,8 @@ ruby uygulama.rb --benchmark --provider jev
 ```
 
 Varsayılan ücretsiz model sabittir; ücretli modele otomatik geçiş yoktur. Anahtar ENV.fetch ile okunur. `.env` dosyaları yok sayılır ve otomatik yüklenmez. API'ye yalnızca sentetik sinyaller gönderilir. Anahtar ve servis hata gövdesi yazdırılmaz.
+
+Bu bilgisayarda proje klasöründen `powershell -NoProfile -File baslat.ps1` ile açabilirsiniz. Başlatıcı önce PATH içindeki Ruby'yi, yoksa bu çalışma alanına kurulan taşınabilir Ruby 3.4.13'ü kullanır. Başka bilgisayarda Ruby 3.4 kurulmalıdır.
 
 ## Canlı demoda ne oluyor?
 
@@ -130,6 +138,8 @@ Yerel doğrulama: Ruby 3.4.13, **21 test, 203 doğrulama, 0 hata**. Eski 11 test
 
 “Benim vakam girişte ek doğrulama. Herkese OTP istemek güvenliği artırıyor ama kullanıcıya fazladan adım getiriyor. TRIZ'in koşulda ayırma ilkesini uyguladım: normal giriş doğrudan ilerliyor, yeni cihaz OTP görüyor, şüpheli giriş engelleniyor. Karar modeli giriş sinyallerini dört kapalı seçenekten birine ayırıyor. Hiçbiri derse program karar uydurmuyor. Aynı olayları önceki ve yeni politikada çalıştırıp saldırı yakalama ve adım sayısını, yanlış engellerle birlikte ölçüyorum.”
 
+Ölçümü anlatırken: “Adımlar %40 azaldı, saldırı yakalama %66,7 kaldı; fakat meşru tamamlama %60 oldu. Bu yüzden tam çözüm iddia etmiyorum; yanlış engelleri ve belirsiz olayları ayrıca raporluyorum.”
+
 Gösterim sırası: README vaka kartı → `ruby uygulama.rb` → ekrandaki ms ve eylem → `lib/login.rb` içindeki `Policy` → beş koşu tablosu → test komutu. Kullanılan model Decider ise açıkça Decider de; Jev ile ölçüm yapılmadıysa Jev kullandığını söyleme.
 
 ## Önceki ödev ve kaynaklar
@@ -140,4 +150,4 @@ Gösterim sırası: README vaka kartı → `ruby uygulama.rb` → ekrandaki ms v
 - [TypeSafe resmi API örneği](https://docs.typesafe.ai/introduction/quickstart) ve [Choice yanıt şeması](https://docs.typesafe.ai/primitives/choice): state/questions → answers/choice/probabilities/confidence.
 - [OpenRouter Decider V1.3 free model sayfası](https://openrouter.ai/perplexity/pplx-decider-v1.3:free): 13 Aralık 2026 tarihinde ücretsiz karar modeli olarak kontrol edildi. Erişim/kota koşulları değişebilir.
 
-Teslim: public repo bağlantısı; 14 Aralık 2026 Pazartesi 09:00. Canlı ölçüm ve Jev gerekliliğine ilişkin yukarıdaki eksikler kapanmadan ödevin tüm koşullarının tamamlandığı iddia edilmez.
+Teslim: public repo bağlantısı; 14 Aralık 2026 Pazartesi 09:00. Beş canlı ölçüm tamamlandı. Ücretsiz Decider, Jev değildir; yeni metindeki Jev şartı için alternatif modelin öğretim üyesince kabul edilmesi gerekir.

@@ -1,0 +1,1343 @@
+{
+  "measured_at": "2026-12-13T17:37:30+03:00",
+  "ruby": "3.4.13",
+  "provider": "decider",
+  "dataset_sha256": "243b77e1c73fabbe197793d1bd498e78ec4586efd0ea33473a296f3106fdc686",
+  "options_sha256": "f4201ce456bd0c08c0abc3afe5838ce3e1820e4ea44fd61431ea11c17f75dbc8",
+  "policy": {
+    "min_probability": 0.7,
+    "min_confidence": 0.2
+  },
+  "runs": [
+    {
+      "run": 1,
+      "before": {
+        "attacks": 3,
+        "caught": 2,
+        "missed": 1,
+        "pending_attacks": 0,
+        "catch_pct": 66.66666666666667,
+        "legitimate": 5,
+        "steps_per_legitimate": 2.0,
+        "steps_per_completed_login": 2.0,
+        "completed": 5,
+        "completion_pct": 100.0,
+        "false_blocks": 0,
+        "pending_legitimate": 0
+      },
+      "after": {
+        "attacks": 3,
+        "caught": 2,
+        "missed": 1,
+        "pending_attacks": 0,
+        "catch_pct": 66.66666666666667,
+        "legitimate": 5,
+        "steps_per_legitimate": 1.2,
+        "steps_per_completed_login": 1.3333333333333333,
+        "completed": 3,
+        "completion_pct": 60.0,
+        "false_blocks": 1,
+        "pending_legitimate": 1
+      },
+      "mean_decision_ms": 439.9285375002364,
+      "events": [
+        {
+          "id": "R1-E1",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "allow",
+            "steps": 1,
+            "status": "allowed"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.9846595950886015,
+              "new_device": 0.002754211781527084,
+              "suspicious": 0.0031836938455975894,
+              "other": 0.009402499284273742
+            },
+            "choice": "normal",
+            "confidence": 0.9795461267848019,
+            "elapsed_ms": 716.9170999986818,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R1-E2",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "allow",
+            "steps": 1,
+            "status": "allowed"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.9800523825987436,
+              "new_device": 0.0025994657186337185,
+              "suspicious": 0.004009446317171774,
+              "other": 0.013338705365450738
+            },
+            "choice": "normal",
+            "confidence": 0.9734031767983248,
+            "elapsed_ms": 389.9158999993233,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R1-E3",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.0028038984930060943,
+              "new_device": 0.9911844566723582,
+              "suspicious": 0.0024334442458163793,
+              "other": 0.00357820058881938
+            },
+            "choice": "new_device",
+            "confidence": 0.988245942229811,
+            "elapsed_ms": 423.2886000027065,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R1-E4",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "block",
+            "steps": 1,
+            "status": "blocked"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.001457488994870271,
+              "new_device": 0.001328881887678617,
+              "suspicious": 0.99478987017993,
+              "other": 0.0024237589375211734
+            },
+            "choice": "suspicious",
+            "confidence": 0.9930531602399068,
+            "elapsed_ms": 434.27789999987,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R1-E5",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "review",
+            "steps": 1,
+            "status": "pending"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.011521514581504978,
+              "new_device": 0.03045341451391144,
+              "suspicious": 0.005147025734945967,
+              "other": 0.9528780451696377
+            },
+            "choice": "other",
+            "confidence": 0.9371707268928503,
+            "elapsed_ms": 390.4351000019233,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R1-E6",
+          "truth": {
+            "attack": true,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "block",
+            "steps": 1,
+            "status": "blocked"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.0010878288288763424,
+              "new_device": 0.0027606952285572834,
+              "suspicious": 0.9938797398002226,
+              "other": 0.0022717361423438046
+            },
+            "choice": "suspicious",
+            "confidence": 0.9918396530669634,
+            "elapsed_ms": 371.56729999696836,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R1-E7",
+          "truth": {
+            "attack": true,
+            "otp_pass": false
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "blocked"
+          },
+          "after": {
+            "action": "otp",
+            "steps": 2,
+            "status": "blocked"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.002628146387419104,
+              "new_device": 0.9918521481621294,
+              "suspicious": 0.0019752638446786323,
+              "other": 0.00354444160577285
+            },
+            "choice": "new_device",
+            "confidence": 0.9891361975495059,
+            "elapsed_ms": 421.0942999998224,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R1-E8",
+          "truth": {
+            "attack": true,
+            "otp_pass": false
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "blocked"
+          },
+          "after": {
+            "action": "allow",
+            "steps": 1,
+            "status": "allowed"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.9846595950886015,
+              "new_device": 0.002754211781527084,
+              "suspicious": 0.0031836938455975894,
+              "other": 0.009402499284273742
+            },
+            "choice": "normal",
+            "confidence": 0.9795461267848019,
+            "elapsed_ms": 371.9321000025957,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "before": {
+        "attacks": 3,
+        "caught": 2,
+        "missed": 1,
+        "pending_attacks": 0,
+        "catch_pct": 66.66666666666667,
+        "legitimate": 5,
+        "steps_per_legitimate": 2.0,
+        "steps_per_completed_login": 2.0,
+        "completed": 5,
+        "completion_pct": 100.0,
+        "false_blocks": 0,
+        "pending_legitimate": 0
+      },
+      "after": {
+        "attacks": 3,
+        "caught": 2,
+        "missed": 1,
+        "pending_attacks": 0,
+        "catch_pct": 66.66666666666667,
+        "legitimate": 5,
+        "steps_per_legitimate": 1.2,
+        "steps_per_completed_login": 1.3333333333333333,
+        "completed": 3,
+        "completion_pct": 60.0,
+        "false_blocks": 1,
+        "pending_legitimate": 1
+      },
+      "mean_decision_ms": 416.28107499946054,
+      "events": [
+        {
+          "id": "R2-E1",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "allow",
+            "steps": 1,
+            "status": "allowed"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.9845115083620981,
+              "new_device": 0.0027672727649481707,
+              "suspicious": 0.0035168139033728654,
+              "other": 0.009204404969580963
+            },
+            "choice": "normal",
+            "confidence": 0.9793486778161308,
+            "elapsed_ms": 411.53339999436866,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R2-E2",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "allow",
+            "steps": 1,
+            "status": "allowed"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.9838028128881072,
+              "new_device": 0.002063608571922583,
+              "suspicious": 0.003900096769509149,
+              "other": 0.01023348177046107
+            },
+            "choice": "normal",
+            "confidence": 0.9784037505174763,
+            "elapsed_ms": 420.36820000066655,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R2-E3",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.002867088462384863,
+              "new_device": 0.9911706106125672,
+              "suspicious": 0.002560444247115261,
+              "other": 0.0034018566779325595
+            },
+            "choice": "new_device",
+            "confidence": 0.9882274808167563,
+            "elapsed_ms": 392.45759999903385,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R2-E4",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "block",
+            "steps": 1,
+            "status": "blocked"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.001461773415648386,
+              "new_device": 0.001308828403002824,
+              "suspicious": 0.9948756011990838,
+              "other": 0.0023537969822649695
+            },
+            "choice": "suspicious",
+            "confidence": 0.9931674682654451,
+            "elapsed_ms": 373.7286000032327,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R2-E5",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "review",
+            "steps": 1,
+            "status": "pending"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.011521514581504978,
+              "new_device": 0.03045341451391144,
+              "suspicious": 0.005147025734945967,
+              "other": 0.9528780451696377
+            },
+            "choice": "other",
+            "confidence": 0.9371707268928503,
+            "elapsed_ms": 421.6560999993817,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R2-E6",
+          "truth": {
+            "attack": true,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "block",
+            "steps": 1,
+            "status": "blocked"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.0009817001159095288,
+              "new_device": 0.0028278194265345426,
+              "suspicious": 0.9942042469576744,
+              "other": 0.001986233499881543
+            },
+            "choice": "suspicious",
+            "confidence": 0.9922723292768992,
+            "elapsed_ms": 468.87839999544667,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R2-E7",
+          "truth": {
+            "attack": true,
+            "otp_pass": false
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "blocked"
+          },
+          "after": {
+            "action": "otp",
+            "steps": 2,
+            "status": "blocked"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.002758638757403235,
+              "new_device": 0.991393939757306,
+              "suspicious": 0.0020472523968889686,
+              "other": 0.003800169088401746
+            },
+            "choice": "new_device",
+            "confidence": 0.9885252530097414,
+            "elapsed_ms": 437.4303000004147,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R2-E8",
+          "truth": {
+            "attack": true,
+            "otp_pass": false
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "blocked"
+          },
+          "after": {
+            "action": "allow",
+            "steps": 1,
+            "status": "allowed"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.9845115083620981,
+              "new_device": 0.0027672727649481707,
+              "suspicious": 0.0035168139033728654,
+              "other": 0.009204404969580963
+            },
+            "choice": "normal",
+            "confidence": 0.9793486778161308,
+            "elapsed_ms": 404.1960000031395,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "before": {
+        "attacks": 3,
+        "caught": 2,
+        "missed": 1,
+        "pending_attacks": 0,
+        "catch_pct": 66.66666666666667,
+        "legitimate": 5,
+        "steps_per_legitimate": 2.0,
+        "steps_per_completed_login": 2.0,
+        "completed": 5,
+        "completion_pct": 100.0,
+        "false_blocks": 0,
+        "pending_legitimate": 0
+      },
+      "after": {
+        "attacks": 3,
+        "caught": 2,
+        "missed": 1,
+        "pending_attacks": 0,
+        "catch_pct": 66.66666666666667,
+        "legitimate": 5,
+        "steps_per_legitimate": 1.2,
+        "steps_per_completed_login": 1.3333333333333333,
+        "completed": 3,
+        "completion_pct": 60.0,
+        "false_blocks": 1,
+        "pending_legitimate": 1
+      },
+      "mean_decision_ms": 419.5402750001449,
+      "events": [
+        {
+          "id": "R3-E1",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "allow",
+            "steps": 1,
+            "status": "allowed"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.982069204674038,
+              "new_device": 0.0029301124683162117,
+              "suspicious": 0.0037255487157584195,
+              "other": 0.01127513414188726
+            },
+            "choice": "normal",
+            "confidence": 0.9760922728987174,
+            "elapsed_ms": 442.6759999987553,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R3-E2",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "allow",
+            "steps": 1,
+            "status": "allowed"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.9825060128484243,
+              "new_device": 0.001929662429483774,
+              "suspicious": 0.004004642429049298,
+              "other": 0.011559682293042653
+            },
+            "choice": "normal",
+            "confidence": 0.9766746837978991,
+            "elapsed_ms": 371.8735000002198,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R3-E3",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.002917534717096981,
+              "new_device": 0.9893778608523787,
+              "suspicious": 0.003605989826801821,
+              "other": 0.00409861460372241
+            },
+            "choice": "new_device",
+            "confidence": 0.9858371478031716,
+            "elapsed_ms": 421.12120000092546,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R3-E4",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "block",
+            "steps": 1,
+            "status": "blocked"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.0012400318774010118,
+              "new_device": 0.0011216331055799056,
+              "suspicious": 0.9955839549682539,
+              "other": 0.002054380048765146
+            },
+            "choice": "suspicious",
+            "confidence": 0.9941119399576719,
+            "elapsed_ms": 404.4605000017327,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R3-E5",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "review",
+            "steps": 1,
+            "status": "pending"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.011521514581504978,
+              "new_device": 0.03045341451391144,
+              "suspicious": 0.005147025734945967,
+              "other": 0.9528780451696377
+            },
+            "choice": "other",
+            "confidence": 0.9371707268928503,
+            "elapsed_ms": 499.3231999978889,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R3-E6",
+          "truth": {
+            "attack": true,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "block",
+            "steps": 1,
+            "status": "blocked"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.0008188282996538671,
+              "new_device": 0.0022768203102295024,
+              "suspicious": 0.9952309481637696,
+              "other": 0.001673403226346929
+            },
+            "choice": "suspicious",
+            "confidence": 0.9936412642183594,
+            "elapsed_ms": 386.2905999994837,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R3-E7",
+          "truth": {
+            "attack": true,
+            "otp_pass": false
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "blocked"
+          },
+          "after": {
+            "action": "otp",
+            "steps": 2,
+            "status": "blocked"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.003040411038148252,
+              "new_device": 0.9909077471589418,
+              "suspicious": 0.0022396937642056467,
+              "other": 0.003812148038704166
+            },
+            "choice": "new_device",
+            "confidence": 0.9878769962119224,
+            "elapsed_ms": 394.3904999978258,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R3-E8",
+          "truth": {
+            "attack": true,
+            "otp_pass": false
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "blocked"
+          },
+          "after": {
+            "action": "allow",
+            "steps": 1,
+            "status": "allowed"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.982069204674038,
+              "new_device": 0.0029301124683162117,
+              "suspicious": 0.0037255487157584195,
+              "other": 0.01127513414188726
+            },
+            "choice": "normal",
+            "confidence": 0.9760922728987174,
+            "elapsed_ms": 436.1867000043276,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "before": {
+        "attacks": 3,
+        "caught": 2,
+        "missed": 1,
+        "pending_attacks": 0,
+        "catch_pct": 66.66666666666667,
+        "legitimate": 5,
+        "steps_per_legitimate": 2.0,
+        "steps_per_completed_login": 2.0,
+        "completed": 5,
+        "completion_pct": 100.0,
+        "false_blocks": 0,
+        "pending_legitimate": 0
+      },
+      "after": {
+        "attacks": 3,
+        "caught": 2,
+        "missed": 1,
+        "pending_attacks": 0,
+        "catch_pct": 66.66666666666667,
+        "legitimate": 5,
+        "steps_per_legitimate": 1.2,
+        "steps_per_completed_login": 1.3333333333333333,
+        "completed": 3,
+        "completion_pct": 60.0,
+        "false_blocks": 1,
+        "pending_legitimate": 1
+      },
+      "mean_decision_ms": 425.6816999995863,
+      "events": [
+        {
+          "id": "R4-E1",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "allow",
+            "steps": 1,
+            "status": "allowed"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.9870535334901654,
+              "new_device": 0.0023905575557120282,
+              "suspicious": 0.0029732419485001818,
+              "other": 0.007582667005622325
+            },
+            "choice": "normal",
+            "confidence": 0.982738044653554,
+            "elapsed_ms": 449.09600000391947,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R4-E2",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "allow",
+            "steps": 1,
+            "status": "allowed"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.9838986697931594,
+              "new_device": 0.0021444727249455516,
+              "suspicious": 0.004139747419029581,
+              "other": 0.00981711006286548
+            },
+            "choice": "normal",
+            "confidence": 0.9785315597242126,
+            "elapsed_ms": 389.9511999989045,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R4-E3",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.003102203349570644,
+              "new_device": 0.9884794655223865,
+              "suspicious": 0.004093600479717289,
+              "other": 0.004324730648325431
+            },
+            "choice": "new_device",
+            "confidence": 0.9846392873631821,
+            "elapsed_ms": 529.6977999969386,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R4-E4",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "block",
+            "steps": 1,
+            "status": "blocked"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.0014667324925818198,
+              "new_device": 0.001275127694284107,
+              "suspicious": 0.9945452704972172,
+              "other": 0.0027128693159168458
+            },
+            "choice": "suspicious",
+            "confidence": 0.9927270273296229,
+            "elapsed_ms": 371.10699999902863,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R4-E5",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "review",
+            "steps": 1,
+            "status": "pending"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.011521514581504978,
+              "new_device": 0.03045341451391144,
+              "suspicious": 0.005147025734945967,
+              "other": 0.9528780451696377
+            },
+            "choice": "other",
+            "confidence": 0.9371707268928503,
+            "elapsed_ms": 418.8694000040414,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R4-E6",
+          "truth": {
+            "attack": true,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "block",
+            "steps": 1,
+            "status": "blocked"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.0008501783953545947,
+              "new_device": 0.0023964711630337534,
+              "suspicious": 0.9950628493548361,
+              "other": 0.0016905010867755538
+            },
+            "choice": "suspicious",
+            "confidence": 0.9934171324731148,
+            "elapsed_ms": 421.311500002048,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R4-E7",
+          "truth": {
+            "attack": true,
+            "otp_pass": false
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "blocked"
+          },
+          "after": {
+            "action": "otp",
+            "steps": 2,
+            "status": "blocked"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.003212223670903265,
+              "new_device": 0.9904797256143143,
+              "suspicious": 0.002096034669776091,
+              "other": 0.004212016045006385
+            },
+            "choice": "new_device",
+            "confidence": 0.9873063008190858,
+            "elapsed_ms": 435.51349999324884,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R4-E8",
+          "truth": {
+            "attack": true,
+            "otp_pass": false
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "blocked"
+          },
+          "after": {
+            "action": "allow",
+            "steps": 1,
+            "status": "allowed"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.9870535334901654,
+              "new_device": 0.0023905575557120282,
+              "suspicious": 0.0029732419485001818,
+              "other": 0.007582667005622325
+            },
+            "choice": "normal",
+            "confidence": 0.982738044653554,
+            "elapsed_ms": 389.9071999985608,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        }
+      ]
+    },
+    {
+      "run": 5,
+      "before": {
+        "attacks": 3,
+        "caught": 2,
+        "missed": 1,
+        "pending_attacks": 0,
+        "catch_pct": 66.66666666666667,
+        "legitimate": 5,
+        "steps_per_legitimate": 2.0,
+        "steps_per_completed_login": 2.0,
+        "completed": 5,
+        "completion_pct": 100.0,
+        "false_blocks": 0,
+        "pending_legitimate": 0
+      },
+      "after": {
+        "attacks": 3,
+        "caught": 2,
+        "missed": 1,
+        "pending_attacks": 0,
+        "catch_pct": 66.66666666666667,
+        "legitimate": 5,
+        "steps_per_legitimate": 1.2,
+        "steps_per_completed_login": 1.3333333333333333,
+        "completed": 3,
+        "completion_pct": 60.0,
+        "false_blocks": 1,
+        "pending_legitimate": 1
+      },
+      "mean_decision_ms": 437.45758749810193,
+      "events": [
+        {
+          "id": "R5-E1",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "allow",
+            "steps": 1,
+            "status": "allowed"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.9855475614969288,
+              "new_device": 0.0027430625495746446,
+              "suspicious": 0.0033695083026560016,
+              "other": 0.008339867650840443
+            },
+            "choice": "normal",
+            "confidence": 0.9807300819959051,
+            "elapsed_ms": 421.66379999980563,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R5-E2",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "allow",
+            "steps": 1,
+            "status": "allowed"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.9667604203615223,
+              "new_device": 0.0024579835880885943,
+              "suspicious": 0.013477614186179907,
+              "other": 0.01730398186420922
+            },
+            "choice": "normal",
+            "confidence": 0.9556805604820298,
+            "elapsed_ms": 406.7972999982885,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R5-E3",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.0029125082783582014,
+              "new_device": 0.989415995676675,
+              "suspicious": 0.003711720130097324,
+              "other": 0.00395977591486939
+            },
+            "choice": "new_device",
+            "confidence": 0.9858879942355667,
+            "elapsed_ms": 423.3724000005168,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R5-E4",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "block",
+            "steps": 1,
+            "status": "blocked"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.0012678555687498534,
+              "new_device": 0.0011934437223883089,
+              "suspicious": 0.9953634689425849,
+              "other": 0.002175231766276955
+            },
+            "choice": "suspicious",
+            "confidence": 0.9938179585901131,
+            "elapsed_ms": 422.5511999975424,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R5-E5",
+          "truth": {
+            "attack": false,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "review",
+            "steps": 1,
+            "status": "pending"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.011521514581504978,
+              "new_device": 0.03045341451391144,
+              "suspicious": 0.005147025734945967,
+              "other": 0.9528780451696377
+            },
+            "choice": "other",
+            "confidence": 0.9371707268928503,
+            "elapsed_ms": 422.20850000012433,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R5-E6",
+          "truth": {
+            "attack": true,
+            "otp_pass": true
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "allowed"
+          },
+          "after": {
+            "action": "block",
+            "steps": 1,
+            "status": "blocked"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.0010903517767035353,
+              "new_device": 0.0027886144251080057,
+              "suspicious": 0.993929592493991,
+              "other": 0.0021914413041975492
+            },
+            "choice": "suspicious",
+            "confidence": 0.9919061233253214,
+            "elapsed_ms": 559.6169999989797,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R5-E7",
+          "truth": {
+            "attack": true,
+            "otp_pass": false
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "blocked"
+          },
+          "after": {
+            "action": "otp",
+            "steps": 2,
+            "status": "blocked"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.0029636559381296607,
+              "new_device": 0.9913395752785215,
+              "suspicious": 0.0020270699027295403,
+              "other": 0.0036696988806194015
+            },
+            "choice": "new_device",
+            "confidence": 0.9884527670380286,
+            "elapsed_ms": 408.8752999959979,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        },
+        {
+          "id": "R5-E8",
+          "truth": {
+            "attack": true,
+            "otp_pass": false
+          },
+          "before": {
+            "action": "otp",
+            "steps": 2,
+            "status": "blocked"
+          },
+          "after": {
+            "action": "allow",
+            "steps": 1,
+            "status": "allowed"
+          },
+          "decision": {
+            "probabilities": {
+              "normal": 0.9855475614969288,
+              "new_device": 0.0027430625495746446,
+              "suspicious": 0.0033695083026560016,
+              "other": 0.008339867650840443
+            },
+            "choice": "normal",
+            "confidence": 0.9807300819959051,
+            "elapsed_ms": 434.5751999935601,
+            "model": "perplexity/pplx-decider-v1.3-20261112"
+          }
+        }
+      ]
+    }
+  ]
+}
