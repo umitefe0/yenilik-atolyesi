@@ -12,10 +12,13 @@ module Yenilik
     ENDPOINT = URI('https://openrouter.ai/api/alpha/decisions')
     MODEL = 'perplexity/pplx-decider-v1.3:free'
 
-    def initialize(key: ENV.fetch('OPENROUTER_API_KEY'), transport: nil)
+    def initialize(key: ENV.fetch('OPENROUTER_API_KEY'), transport: nil, provider: :decider)
       raise Error, 'OPENROUTER_API_KEY boş olamaz.' if key.strip.empty?
 
-      @key, @model = key, MODEL
+      raise Error, 'Bilinmeyen sağlayıcı.' unless %i[decider jev].include?(provider)
+      @key = key
+      @model = provider == :jev ? 'jev-1.14.0' : MODEL
+      @endpoint = provider == :jev ? URI('https://api.typesafe.ai/v1/systemone') : ENDPOINT
       @transport = transport || method(:post)
     end
 
@@ -43,13 +46,13 @@ module Yenilik
     private
 
     def post(body)
-      http = Net::HTTP.new(ENDPOINT.host, ENDPOINT.port)
+      http = Net::HTTP.new(@endpoint.host, @endpoint.port)
       http.use_ssl = true
       http.open_timeout = 5
       http.read_timeout = 15
       http.write_timeout = 10
       http.max_retries = 0
-      request = Net::HTTP::Post.new(ENDPOINT)
+      request = Net::HTTP::Post.new(@endpoint)
       request['Authorization'] = "Bearer #{@key}"
       request['Content-Type'] = 'application/json'
       request.body = body

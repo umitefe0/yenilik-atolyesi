@@ -1,0 +1,582 @@
+[
+  {
+    "run": 1,
+    "events": [
+      {
+        "id": "R1-E1",
+        "signals": {
+          "known_device": true,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 0,
+          "ip_reputation": "clean",
+          "local_hour": 9
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R1-E2",
+        "signals": {
+          "known_device": true,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 15,
+          "ip_reputation": "clean",
+          "local_hour": 9
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R1-E3",
+        "signals": {
+          "known_device": false,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 10,
+          "ip_reputation": "clean",
+          "local_hour": 9
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R1-E4",
+        "signals": {
+          "known_device": true,
+          "failed_attempts_last_10min": 9,
+          "travel_speed_kmh": 1410,
+          "ip_reputation": "bad",
+          "local_hour": 9
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R1-E5",
+        "signals": {
+          "known_device": null,
+          "failed_attempts_last_10min": null,
+          "travel_speed_kmh": null,
+          "ip_reputation": "unknown"
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R1-E6",
+        "signals": {
+          "known_device": false,
+          "failed_attempts_last_10min": 11,
+          "travel_speed_kmh": 2020,
+          "ip_reputation": "bad",
+          "local_hour": 9
+        },
+        "truth": {
+          "attack": true,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R1-E7",
+        "signals": {
+          "known_device": false,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 0,
+          "ip_reputation": "clean",
+          "local_hour": 9
+        },
+        "truth": {
+          "attack": true,
+          "otp_pass": false
+        }
+      },
+      {
+        "id": "R1-E8",
+        "signals": {
+          "known_device": true,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 0,
+          "ip_reputation": "clean",
+          "local_hour": 9
+        },
+        "truth": {
+          "attack": true,
+          "otp_pass": false
+        }
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "events": [
+      {
+        "id": "R2-E1",
+        "signals": {
+          "known_device": true,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 0,
+          "ip_reputation": "clean",
+          "local_hour": 10
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R2-E2",
+        "signals": {
+          "known_device": true,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 30,
+          "ip_reputation": "clean",
+          "local_hour": 10
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R2-E3",
+        "signals": {
+          "known_device": false,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 20,
+          "ip_reputation": "clean",
+          "local_hour": 10
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R2-E4",
+        "signals": {
+          "known_device": true,
+          "failed_attempts_last_10min": 10,
+          "travel_speed_kmh": 1420,
+          "ip_reputation": "bad",
+          "local_hour": 10
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R2-E5",
+        "signals": {
+          "known_device": null,
+          "failed_attempts_last_10min": null,
+          "travel_speed_kmh": null,
+          "ip_reputation": "unknown"
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R2-E6",
+        "signals": {
+          "known_device": false,
+          "failed_attempts_last_10min": 12,
+          "travel_speed_kmh": 2040,
+          "ip_reputation": "bad",
+          "local_hour": 10
+        },
+        "truth": {
+          "attack": true,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R2-E7",
+        "signals": {
+          "known_device": false,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 0,
+          "ip_reputation": "clean",
+          "local_hour": 10
+        },
+        "truth": {
+          "attack": true,
+          "otp_pass": false
+        }
+      },
+      {
+        "id": "R2-E8",
+        "signals": {
+          "known_device": true,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 0,
+          "ip_reputation": "clean",
+          "local_hour": 10
+        },
+        "truth": {
+          "attack": true,
+          "otp_pass": false
+        }
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "events": [
+      {
+        "id": "R3-E1",
+        "signals": {
+          "known_device": true,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 0,
+          "ip_reputation": "clean",
+          "local_hour": 11
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R3-E2",
+        "signals": {
+          "known_device": true,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 45,
+          "ip_reputation": "clean",
+          "local_hour": 11
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R3-E3",
+        "signals": {
+          "known_device": false,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 30,
+          "ip_reputation": "clean",
+          "local_hour": 11
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R3-E4",
+        "signals": {
+          "known_device": true,
+          "failed_attempts_last_10min": 11,
+          "travel_speed_kmh": 1430,
+          "ip_reputation": "bad",
+          "local_hour": 11
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R3-E5",
+        "signals": {
+          "known_device": null,
+          "failed_attempts_last_10min": null,
+          "travel_speed_kmh": null,
+          "ip_reputation": "unknown"
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R3-E6",
+        "signals": {
+          "known_device": false,
+          "failed_attempts_last_10min": 13,
+          "travel_speed_kmh": 2060,
+          "ip_reputation": "bad",
+          "local_hour": 11
+        },
+        "truth": {
+          "attack": true,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R3-E7",
+        "signals": {
+          "known_device": false,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 0,
+          "ip_reputation": "clean",
+          "local_hour": 11
+        },
+        "truth": {
+          "attack": true,
+          "otp_pass": false
+        }
+      },
+      {
+        "id": "R3-E8",
+        "signals": {
+          "known_device": true,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 0,
+          "ip_reputation": "clean",
+          "local_hour": 11
+        },
+        "truth": {
+          "attack": true,
+          "otp_pass": false
+        }
+      }
+    ]
+  },
+  {
+    "run": 4,
+    "events": [
+      {
+        "id": "R4-E1",
+        "signals": {
+          "known_device": true,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 0,
+          "ip_reputation": "clean",
+          "local_hour": 12
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R4-E2",
+        "signals": {
+          "known_device": true,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 60,
+          "ip_reputation": "clean",
+          "local_hour": 12
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R4-E3",
+        "signals": {
+          "known_device": false,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 40,
+          "ip_reputation": "clean",
+          "local_hour": 12
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R4-E4",
+        "signals": {
+          "known_device": true,
+          "failed_attempts_last_10min": 12,
+          "travel_speed_kmh": 1440,
+          "ip_reputation": "bad",
+          "local_hour": 12
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R4-E5",
+        "signals": {
+          "known_device": null,
+          "failed_attempts_last_10min": null,
+          "travel_speed_kmh": null,
+          "ip_reputation": "unknown"
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R4-E6",
+        "signals": {
+          "known_device": false,
+          "failed_attempts_last_10min": 14,
+          "travel_speed_kmh": 2080,
+          "ip_reputation": "bad",
+          "local_hour": 12
+        },
+        "truth": {
+          "attack": true,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R4-E7",
+        "signals": {
+          "known_device": false,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 0,
+          "ip_reputation": "clean",
+          "local_hour": 12
+        },
+        "truth": {
+          "attack": true,
+          "otp_pass": false
+        }
+      },
+      {
+        "id": "R4-E8",
+        "signals": {
+          "known_device": true,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 0,
+          "ip_reputation": "clean",
+          "local_hour": 12
+        },
+        "truth": {
+          "attack": true,
+          "otp_pass": false
+        }
+      }
+    ]
+  },
+  {
+    "run": 5,
+    "events": [
+      {
+        "id": "R5-E1",
+        "signals": {
+          "known_device": true,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 0,
+          "ip_reputation": "clean",
+          "local_hour": 13
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R5-E2",
+        "signals": {
+          "known_device": true,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 75,
+          "ip_reputation": "clean",
+          "local_hour": 13
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R5-E3",
+        "signals": {
+          "known_device": false,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 50,
+          "ip_reputation": "clean",
+          "local_hour": 13
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R5-E4",
+        "signals": {
+          "known_device": true,
+          "failed_attempts_last_10min": 13,
+          "travel_speed_kmh": 1450,
+          "ip_reputation": "bad",
+          "local_hour": 13
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R5-E5",
+        "signals": {
+          "known_device": null,
+          "failed_attempts_last_10min": null,
+          "travel_speed_kmh": null,
+          "ip_reputation": "unknown"
+        },
+        "truth": {
+          "attack": false,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R5-E6",
+        "signals": {
+          "known_device": false,
+          "failed_attempts_last_10min": 15,
+          "travel_speed_kmh": 2100,
+          "ip_reputation": "bad",
+          "local_hour": 13
+        },
+        "truth": {
+          "attack": true,
+          "otp_pass": true
+        }
+      },
+      {
+        "id": "R5-E7",
+        "signals": {
+          "known_device": false,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 0,
+          "ip_reputation": "clean",
+          "local_hour": 13
+        },
+        "truth": {
+          "attack": true,
+          "otp_pass": false
+        }
+      },
+      {
+        "id": "R5-E8",
+        "signals": {
+          "known_device": true,
+          "failed_attempts_last_10min": 0,
+          "travel_speed_kmh": 0,
+          "ip_reputation": "clean",
+          "local_hour": 13
+        },
+        "truth": {
+          "attack": true,
+          "otp_pass": false
+        }
+      }
+    ]
+  }
+]

@@ -1,154 +1,143 @@
-# Yenilik Atölyesi — İnsan × Decision API × TRIZ
+# Giriş Kalkanı — Ümit Efe Özkaleli · Vaka 8
 
-Yazılım mühendisliği çelişkilerini keşfetmek için Ruby CLI. Kullanıcı ile OpenRouter üzerinden ücretsiz Perplexity Decider V1.3 karar modeli aynı adayları değerlendirir; kararlar tur bitene kadar gizlenir. Olasılık farkı ceza puanına dönüşür.
+**Problem:** Her girişte ek doğrulama hesap güvenliğini artırırken meşru kullanıcıya ek adım yükler. Bu Ruby CLI, aynı sentetik girişleri iki politikayla işleyen bir giriş simülatörüdür.
 
-## Kurulum ve çalıştırma
+| Vaka kartı | Uygulama |
+|---|---|
+| İyileşen ↔ bozulan | Hesap güvenliği: yakalanan saldırı (%) ↔ kullanılabilirlik: meşru giriş başına adım (adet) |
+| Önce | Şifre sonrası herkese OTP; toplam 2 adım |
+| TRIZ | **Koşulda ayırma:** ek doğrulama yalnızca yeni cihazda; normal girişte 1 adım, şüphelide engel |
+| Karar noktası | Her girişin sinyallerinden **Normal / Yeni cihaz / Şüpheli / Hiçbiri** seçimi |
+| Belirsizlik | Hiçbiri, seçilen olasılık <0.70 veya confidence <0.20: incelemede tut; cevap uydurma |
+| Model | Varsayılan: ücretsiz **Perplexity Decider**, OpenRouter Decisions. `--provider jev`: TypeSafe Jev 1.14.0. İkisi aynı model değildir. |
 
-Ruby **3.4** gerekir (`.ruby-version`). Uygulama Net::HTTP, URI ve JSON kullanır. Testler Ruby kurulumuyla gelen Minitest'i kullanır; eksikse `gem install minitest` çalıştırın.
+**Çalıştır:** `ruby uygulama.rb` · **5 koşu:** `ruby uygulama.rb --benchmark` · **Test:** `ruby -Itest test/run.rb`
 
-1. [OpenRouter API keys](https://openrouter.ai/keys) sayfasından ücretsiz hesapla anahtar oluşturun. Bakiye yüklemeniz gerekmez.
-2. Anahtarı yalnızca ortam değişkenine tanımlayın. `.env` otomatik yüklenmez. Anahtarı GitHub'a veya sohbete koymayın.
-3. Proje dizininde `ruby yenilik.rb` çalıştırın.
+<!-- MEASUREMENTS_START -->
+**Ölçüm durumu (13 Aralık 2026):** Canlı API denemesi HTTP 401 ile durdu. Yeni anahtar olmadan sonuç üretilemedi. Aşağıdaki beş koşu henüz ölçülmedi; bunlar sonuç değildir.
 
-PowerShell 7 — anahtarı komut geçmişine yazmadan:
+| Koşu | Yakalanan saldırı önce / sonra | Meşru giriş adımı önce / sonra | Karar süresi (ms) |
+|---|---|---|---|
+| 1 | Ölçülmedi | Ölçülmedi | Ölçülmedi |
+| 2 | Ölçülmedi | Ölçülmedi | Ölçülmedi |
+| 3 | Ölçülmedi | Ölçülmedi | Ölçülmedi |
+| 4 | Ölçülmedi | Ölçülmedi | Ölçülmedi |
+| 5 | Ölçülmedi | Ölçülmedi | Ölçülmedi |
+<!-- MEASUREMENTS_END -->
+
+## Yapamadıklarım
+
+- Beş canlı koşu henüz tamamlanmadı: önceki OpenRouter anahtarı HTTP 401 döndü. Sahte sayı eklenmedi.
+- **Jev ile canlı doğrulama yapılmadı.** Jev istemcisi ağsız test edildi; TypeSafe anahtarı gerekli. Önceki ödevde ücretsiz alternatif kullanılmıştı; yeni uzatma metninin Jev şartını Decider'ın karşıladığını kesin olarak iddia etmiyorum.
+- Gerçek OTP, hesap sistemi veya üretim güvenliği uygulanmadı; giriş/OTP sonuçları sentetik simülasyondur.
+- Eşikler kalibre edilmedi; veri küçük ve elle tasarlanmıştır. Gerçek saldırı tespiti başarısına genellenemez.
+
+## Kurulum
+
+Ruby **3.4** (`.ruby-version`) ve Minitest gerekir. Uygulamada üçüncü parti gem yoktur. Testte Minitest eksikse `gem install minitest`.
+
+Eski sohbette oluşturulan anahtar Windows kullanıcı ortamında kayıtlıysa PowerShell'de:
 
 ```powershell
-$env:OPENROUTER_API_KEY = Read-Host 'OpenRouter API anahtarı' -MaskInput
-ruby yenilik.rb
+$env:OPENROUTER_API_KEY = [Environment]::GetEnvironmentVariable('OPENROUTER_API_KEY', 'User')
+ruby uygulama.rb
+```
+
+Yeni anahtarı komut geçmişine veya dosyaya yazmadan yalnızca bu oturuma almak için (Windows PowerShell 5 ve 7):
+
+```powershell
+$gizli = Read-Host 'OpenRouter API anahtarı' -AsSecureString
+$env:OPENROUTER_API_KEY = [System.Net.NetworkCredential]::new('', $gizli).Password
+Remove-Variable gizli
+ruby uygulama.rb
 Remove-Item Env:OPENROUTER_API_KEY
 ```
 
 Bash:
 
 ```bash
-read -rs -p 'OpenRouter API anahtarı: ' OPENROUTER_API_KEY; echo
+read -rs -p 'OpenRouter API anahtarı: ' OPENROUTER_API_KEY
 export OPENROUTER_API_KEY
-ruby yenilik.rb
+ruby uygulama.rb
 unset OPENROUTER_API_KEY
 ```
 
-Model `perplexity/pplx-decider-v1.3:free` olarak sabittir. İstek `https://openrouter.ai/api/alpha/decisions` adresine gider; ücretli modele otomatik geçiş veya chat completions çağrısı yoktur. Karne yanıtın model kimliğini gösterir. Niyet ve önceki adımların bağlamı OpenRouter üzerinden Perplexity'ye gönderilir; uygulama bunları diske kaydetmez.
+Jev seçmek için aynı güvenli giriş yönteminde değişken adını `TYPESAFE_API_KEY` yapın:
 
-### Ücretsiz kullanım sınırı
+```bash
+ruby uygulama.rb --provider jev
+ruby uygulama.rb --benchmark --provider jev
+```
 
-6 Aralık 2026 tarihinde [model sayfası](https://openrouter.ai/perplexity/pplx-decider-v1.3%3Afree/) modeli ücretsiz bir karar modeli olarak listeliyor. [OpenRouter ücretsiz modeller açıklaması](https://openrouter.ai/collections/free-models/) `:free` modeller için kredi alımının gerekmediğini, ücretsiz hesaplarda 20 istek/dakika ve 50 istek/gün sınırını belirtiyor. Başarısız denemeler de kotadan sayılır. Tam tur üç istek kullanır; diğer kullanım yoksa günlük 16 tam tur sığar. Kota veya servis hatasında uygulama durur, ücretli modele geçmez. Ücretsiz erişim koşulları değişebilir.
+Varsayılan ücretsiz model sabittir; ücretli modele otomatik geçiş yoktur. Anahtar ENV.fetch ile okunur. `.env` dosyaları yok sayılır ve otomatik yüklenmez. API'ye yalnızca sentetik sinyaller gönderilir. Anahtar ve servis hata gövdesi yazdırılmaz.
 
-Ödev ücretsiz Decision API kullanımına izin verdiği için uygulama Decider kullanır. Aşağıdaki Fortune 500 + Jev araştırması ise ödevin ayrı araştırma şartını karşılamak üzere korunmuştur.
+## Canlı demoda ne oluyor?
 
-## Dört adım
+`ruby uygulama.rb` sekiz olay için senin tahminini sorar. Sen düşünürken model çağrısı Thread içinde çalışır. `1-4` arasında seçim yaparsın; model yanıtı, gerçek API süresi (ms), dört olasılık ve uygulanan eylem görünür.
 
-1. **Niyet:** Örneğin “AI ile günde 10.000 satır kod üretiyoruz; inceleme yetişmiyor.”
-2. **Problem:** Beş yazılım problemi ve `other` arasından seçim.
-3. **Çelişki ve çözüm:** Beş negatif etki ve `other`; ardından seçilen çelişkiye özel üç çözüm ve `other`.
-4. **Karne:** Tüm adayların olasılıkları, kullanıcı tercihi, ceza, confidence, gerçek API süresi ve rozet. Yeni senaryo için `e` girilir.
+- **Normal:** Şifre adımı yeterli; simülasyonda girişe izin verilir.
+- **Yeni cihaz:** OTP adımı uygulanır. Verideki OTP sonucu başarılıysa izin, başarısızsa engel.
+- **Şüpheli:** Giriş engellenir.
+- **Hiçbiri veya belirsiz:** İnceleme bekler; ne başarılı giriş ne yakalanmış saldırı sayılır.
 
-Her seçim ekranından önce bir Ruby Thread API isteğini başlatır; kullanıcı aynı sırada karar verir. Model, mevcut adımda kullanıcının hangi cevabı verdiğini görmez. Sonraki adımlar kullanıcının önceki seçimlerine koşulludur; böylece insan ve model aynı çelişkiyi değerlendirir. Yanıtlar tur sonuna kadar gösterilmez. Boş/geçersiz girişler yeniden sorulur; EOF oturumu, Ctrl+C işlemi kapatır.
+Tahminin için `round(10 × (en yüksek olasılık − seçtiğin olasılık))` ceza puanı verilir. Hiçbiri/belirsizlikte puan verilmez. Ceza, modelle uyumu gösterir; güvenlik doğruluğunu göstermez.
 
-## Puan ve fail-closed
+`ruby uygulama.rb --auto` tahmin sorusunu atlar. `--run 2` ile 1-5 arasındaki başka bir veri grubunu gösterirsin. Varsayılan, ilk gruptur. Ağ/şema/HTTP hatasında program durur ve sahte modele geçmez.
 
-`ceza = round(10 × (en yüksek olasılık − kullanıcının seçtiği olasılık))`
+## Ölçüm yöntemi ve varsayımlar
 
-Her adım 0–10, tamamlanan tur 0–30 ceza alır. Örneğin en iyi aday %80, kullanıcının seçtiği ikinci aday %15 ise ceza `round(6.5) = 7` olur. Toplam 0–3: **Çelişki Ustası**, 4–10: **Dikkatli Mühendis**, 11–30: **Keşif Çırağı**. Bu, modelle uyum oyunudur; nesnel mühendislik doğruluğu sınavı değildir.
+`data/login_events.json` içinde **5 ayrı koşu × 8 olay = 40 giriş** bulunur. Her koşuda 5 meşru giriş ve 3 saldırı vardır. Saat, seyahat hızı ve başarısız giriş sayısı koşular arasında değişir; koşullar bağımsız saha örnekleri değildir. Şifre kontrolünün zaten geçildiği varsayılır. Şifre=1, OTP=1 ek kullanıcı adımıdır. İnceleme sonrası yapılabilecek adımlar modellenmez.
 
-Kullanıcı veya model `other` seçerse, modelin en yüksek olasılığı 0.55'in altındaysa ya da confidence 0.20'nin altındaysa tur durur; bağımlı API çağrıları yapılmaz ve rozet verilmez. Eşikler uygulamanın eğitim amaçlı tercihidir, deneysel olarak optimize edilmemiştir. Uygun aday olmadığında seçim zorlanmaz.
+Her olay, değişmeden hem herkese OTP hem uyarlamalı politikadan geçer. Gerçek saldırı etiketi ve OTP sonucu `truth` altında tutulur; model **yalnızca `signals` alanını** görür. Aynı sinyallere sahip meşru ve saldırgan olaylar da vardır; model gizli gerçeği bilemez. Bilerek zor örnekler eklenmiştir: OTP'si ele geçirilmiş saldırgan, tanınan cihazla gizlenen saldırgan, şüpheli görünen meşru kullanıcı, eksik sinyal.
 
-Yanıtın tüm adayları kapsaması, olasılıkların sayısal ve [0,1] aralığında olması, toplamın 1'e en fazla 0.001 sapması, seçimin maksimum olasılığa ait olması doğrulanır. Hatalı JSON, şema, ağ veya HTTP hatasında sahte sonuç üretilmez. Servis hatası gövdeleri ve anahtar yazdırılmaz. Bağlantı/okuma/yazma zaman aşımı 5/15/10 saniyedir; otomatik tekrar yoktur.
+| Ölçüt | Hesap |
+|---|---|
+| Yakalanan saldırı (%) | engellenen gerçek saldırı / tüm saldırılar × 100 |
+| Kaçan saldırı | izin verilen gerçek saldırı adedi |
+| Bekleyen saldırı | incelemedeki saldırı; yakalananlara eklenmez |
+| Adım / meşru giriş denemesi | tüm meşru olaylarda gerçekleşen adım / meşru olay sayısı |
+| Adım / tamamlanan meşru giriş | yalnızca izin verilen meşru olayların adımları / tamamlananlar |
+| Meşru tamamlama (%) | izin verilen meşru giriş / tüm meşru girişler × 100 |
+| Yanlış engel / bekleyen meşru | engellenen / incelemede kalan meşru kullanıcı adedi |
+| Karar süresi (ms) | CLOCK_MONOTONIC ile HTTP gönderimi-cevabı arasındaki duvar süresi; ağ dahil |
 
-## TRIZ yazılım matrisi
+**Daha az adım tek başına başarı değildir:** kullanıcıyı engellemek de adımı azaltabilir. Bu nedenle meşru tamamlama, yanlış engel ve bekleyen sayıları beraber raporlanır. Başarılı girişlerin ortalama adımı JSON raporunda ayrıca vardır. OTP ve kullanıcı bekleme süreleri gerçek zamanlı ölçülmez. API süresinden LLM'ye karşı hız kazancı çıkarılmaz.
 
-`lib/catalog.rb`, 5 problem × 5 olumsuz etki için 25 açık eşleme içerir. Bu, klasik 39×39 TRIZ matrisinin birebir aktarımı değil, TRIZ ilkelerinden esinlenen eğitim amaçlı yazılım uyarlamasıdır.
+```bash
+ruby uygulama.rb --benchmark
+```
 
-| Çelişki örneği | Çözüm adayları | Gerekçe |
-| --- | --- | --- |
-| Gecikme azalırken bellek büyüyor | Sınırlı önbellek, ölçüm, sınırlı paralellik | TTL/kapasite sınırı ve ölçümle kaynak maliyetini denetle |
-| İnceleme hızlanırken kalite düşüyor | Kademeli doğrulama, küçük değişiklik, paralel inceleme | Riskli kodu daha yoğun incele; değişikliği böl |
-| Tekrar azalırken bağımlılık artıyor | Adaptör, küçük değişiklik, kademeli doğrulama | Bağımlılığı küçük arayüz arkasına al, geçişi doğrula |
+Komut 40 gerçek karar çağrısı yapar; ücretsiz kota için çağrılar arasında 3.1 saniye bekler. Bekleme API süresine dahil değildir. Başarısız çağrı otomatik tekrarlanmaz. Tamamlanınca `reports/<sağlayıcı>-<UTC-zaman>.json` ve `.md` oluşur. JSON; tüm olayların gerçek model dağılımını, yanıt modelini, süreyi, politika sonuçlarını, eşikleri, Ruby sürümünü, veri/seçenek SHA256 değerlerini saklar. Hiçbir yerde rastgele veya sabit model olasılığı kullanılmaz; kontrollü sahte dağılımlar sadece testlerdedir. README tablosu rapordan alınır, kendiliğinden güncellenmez.
 
-Eşlemeler aday üretir, tek doğru çözümü ilan etmez. Önbelleklemenin veri bayatlığı, kuyrukların teslim garantileri gibi ayrıntıları gerçek sistemde ayrıca değerlendirin.
+## Kod ve testler
 
-## Kaynakçalı araştırma: Fortune 500 + Jev
-
-**Workday, Fortune 2026 listesinde 430. sıradadır.** Kaynak: [Fortune şirket profili](https://fortune.com/company/workday/). Erişim: 6 Aralık 2026.
-
-**Doğrulanan kullanım:** Workday'nin 13 Ekim 2026 tarihli resmî duyurusu, Sana'nın göreve uyarlanan arayüzünde TypeSafe Jev kullanıldığını belirtir. Maaş sorgusunda ilgili bilgi gösterilir; izin veya toplantı talebinde etkileşimli tarih seçici/takvim sunulur. Amaç, kullanıcıyı menüler arasında dolaştırmadan işi tamamlatmak ve gereksiz tıklamaları azaltmaktır. Kaynak: [Workday Newsroom — Sana Is the New Workday Home](https://en-sg.newsroom.workday.com/2026-10-13-Sana-Is-the-New-Workday-Home-A-Dynamic-Agentic-Experience-Built-to-Finish-the-Work,-Not-Just-Answer-Questions), özellikle “A Simpler, More Personalized Way to Get Work Done”. Erişim: 6 Aralık 2026.
-
-**Neden bu karar katmanında Jev?** TypeSafe'in birincil dokümanı, Jev'in tanımlı adaylardan seçim ve olasılık döndürdüğünü açıklar. Workday duyurusu gerçek zamanlı, göreve uygun etkileşimi vurgular. Bu iki kaynaktan teknik çıkarımım: uygun etkileşimi seçme kararı, serbest metin üretmek yerine sınırları belli bir karar arayüzüne uygundur. Bu çıkarım Workday'nin yayımlanmış bir LLM/Jev A/B testi değildir; duyuru sayısal bir hız/maliyet kıyası veya bütün LLM'lerin değiştirildiği iddiasını içermez. Jev'in metin/HTML üreten bir chatbot olduğunu da iddia etmiyorum. Kaynak: [TypeSafe Choice dokümanı](https://docs.typesafe.ai/primitives/choice).
-
-**Ödevle bağlantı:** Bu projede de serbest metin çözüm ürettirmek yerine önceden belirlenmiş problem, çelişki ve çözüm adayları değerlendirilir. İş akışını Ruby yönetir; belirsizlikte insanın problemi yeniden tanımlaması istenir.
-
-### API ve ölçüm kaynakları
-
-- [OpenRouter Decider V1.3 (free)](https://openrouter.ai/perplexity/pplx-decider-v1.3%3Afree/): uygulamada kullanılan model; `state`, `questions`, `choice`, aday olasılıkları.
-- [OpenRouter Decisions API örneği](https://openrouter.ai/blog/tutorials/how-to-use-jev/): ortak karar uç noktası ve HTTP şeması.
-- [Ücretsiz kullanım ve limitler](https://openrouter.ai/collections/free-models/): ücretsiz model varyantları kredi satın alımı gerektirmez.
-
-Aşağıdaki TypeSafe kaynakları araştırmanın Jev kısmına aittir:
-
-- [TypeSafe System One API](https://docs.typesafe.ai/api/system-one): `POST https://api.typesafe.ai/v1/systemone`, Bearer kimlik doğrulama, `state`, `model`, `questions` ve `answers` şeması. Erişim: 6 Aralık 2026.
-- [TypeSafe Choice](https://docs.typesafe.ai/primitives/choice): kapalı aday kümesi, `choice`, `probabilities`, `confidence`. Erişim: 6 Aralık 2026.
-- [TypeSafe model sınırlamaları](https://docs.typesafe.ai/model-jaggedness): model hatasız kabul edilmez.
-
-## Süre ölçümü ve kalibrasyon sınırı
-
-Monoton saatle istek başlangıcından HTTP yanıtının alınmasına kadar geçen süre ölçülür; ağ/TLS/servis beklemesi dahildir, kullanıcının düşünme süresi dahil değildir. Her adımın süresi karnede milisaniye olarak basılır. Ödev metnindeki generative LLM **5000–11000 ms** referansı ayrıca oranlanır; bu projede LLM çağrısı ölçülmediğinden kontrollü benchmark veya hızlanma kanıtı değildir. Tek bir API süresi p50/p95 tahmini sayılmaz.
-
-Olasılıklar doğrudan karar API'sinden gelir. Bu projenin TRIZ alanında ayrı bir kalibrasyon veri seti ve ECE/Brier değerlendirmesi yoktur; üreticinin kalibrasyon iddiası bu uygulama için bağımsız doğrulanmış değildir. `confidence`, seçeneğin olasılığıyla aynı kavram olarak kullanılmaz.
-
-## Testler
-
-Ruby 3.4 ile ağsız testler ve GitHub Actions kullanılır. Canlı API doğrulaması ayrıca gereklidir.
+| Dosya | Görevi |
+|---|---|
+| `uygulama.rb` | Yeni vakaya özel CLI, beş koşu ve rapor kaydı |
+| `lib/login.rb` | Koşulda ayırma politikası, simülasyon, metrikler ve karne |
+| `lib/client.rb` | Net::HTTP + JSON; Decider/Jev, katı yanıt doğrulama ve süre ölçümü |
+| `data/login_options.json` | Kapalı seçenekler ve Hiçbiri |
+| `data/login_events.json` | Model girdisi ve ayrı tutulan sentetik gerçek etiketler |
+| `test/test_login.rb` | Politika, ölçüm, Hiçbiri, veri sızıntısı ve iki API sağlayıcısının ağsız testleri |
 
 ```bash
 ruby -Itest test/run.rb
 ```
 
-Testler ağa ve API anahtarına ihtiyaç duymaz. Transport bağımlılığı fake JSON ile değiştirilir; CLI'nin normal çalışmasında fake/rand modu yoktur. Puanlama sınırları, 25 matris hücresi, istek şeması, hatalı dağılımlar, HTTP/JSON/zaman aşımı, tam tur, other ve tekrar tur davranışı sınanır. GitHub Actions Ruby 3.4 ile aynı komutu çalıştırır.
+Yerel doğrulama: Ruby 3.4.13, **21 test, 203 doğrulama, 0 hata**. Eski 11 test de korunmuştur. CI aynı testleri ve Git'teki CLAUDE.md sembolik bağını kontrol eder. Windows sembolik bağ izni olmayan klonlarda CLAUDE.md bağlantı hedefini içeren düz dosya görünebilir; Git nesnesi 120000 modundadır, Linux CI'da bağ olarak açılır.
 
-## Örnek karne
+## Sunumda kısa anlatım
 
-Aşağıdaki örnek **sentetik test verisidir; canlı Decider çıktısı değildir**. 123.4 ms yalnızca örnek yer tutucudur. Gerçek çalışmada dağılımlar, süreler ve model kimliği API'den gelir.
+“Benim vakam girişte ek doğrulama. Herkese OTP istemek güvenliği artırıyor ama kullanıcıya fazladan adım getiriyor. TRIZ'in koşulda ayırma ilkesini uyguladım: normal giriş doğrudan ilerliyor, yeni cihaz OTP görüyor, şüpheli giriş engelleniyor. Karar modeli giriş sinyallerini dört kapalı seçenekten birine ayırıyor. Hiçbiri derse program karar uydurmuyor. Aynı olayları önceki ve yeni politikada çalıştırıp saldırı yakalama ve adım sayısını, yanlış engellerle birlikte ölçüyorum.”
 
-```text
-ADIM 4 — KARNE
-Adım 2 (Problem)
-  1.  80.0%  Yavaş yanıt / yüksek gecikme
-  ... kalan beş adayın her biri %4.0 ...
-  Sen: Yavaş yanıt / yüksek gecikme → 0 ceza puanı
-  API: 123.4 ms | confidence: 0.70 | model: test-fixture
-Adım 3 (Çelişki)
-  1.  80.0%  Bellek / kaynak tüketimi artar
-  ... kalan beş adayın her biri %4.0 ...
-  Sen: Bellek / kaynak tüketimi artar → 0 ceza puanı
-Adım 3 (Çözüm)
-  1.  80.0%  Sınırlı önbellek + TTL (TRIZ 10: önceden eylem)
-  ... kalan üç adayın her biri yaklaşık %6.7 ...
-  Sen: Sınırlı önbellek + TTL (TRIZ 10: önceden eylem) → 0 ceza puanı
-LLM referansı ölçülmedi; aynı görev/donanım kıyası veya hız garantisi değildir.
-Toplam: 0/30 ceza | Rozet: Çelişki Ustası
-```
+Gösterim sırası: README vaka kartı → `ruby uygulama.rb` → ekrandaki ms ve eylem → `lib/login.rb` içindeki `Policy` → beş koşu tablosu → test komutu. Kullanılan model Decider ise açıkça Decider de; Jev ile ölçüm yapılmadıysa Jev kullandığını söyleme.
 
-## Dosyalar ve teslim durumu
+## Önceki ödev ve kaynaklar
 
-- `yenilik.rb`: giriş noktası.
-- `lib/client.rb`: ücretsiz OpenRouter Decisions HTTP istemcisi ve yanıt doğrulama.
-- `lib/catalog.rb`: adaylar ve çelişki matrisi.
-- `lib/score.rb`: fail-closed ve puanlama.
-- `lib/cli.rb`: paralel seçim, karne ve çoklu tur.
-- `test/`: ağsız Minitest testleri.
-- `AGENTS.md`, `CLAUDE.md → AGENTS.md`: geliştirme kuralları.
+Önceki genel TRIZ atölyesi `ruby yenilik.rb` ile çalışır; [önceki README ve Workday araştırması](README_ONCEKI_ODEV.md) korunmuştur. **14 Aralık uzatma tesliminin ana uygulaması `uygulama.rb` dosyasıdır.**
 
-**Canlı doğrulama (6 Aralık 2026):** Yerel ortam değişkenindeki anahtarla `ruby yenilik.rb` giriş noktası üzerinden üç gerçek OpenRouter Decisions isteği çalıştırıldı. Yanıttaki model kimliği `perplexity/pplx-decider-v1.3-20261112`; istenen ücretsiz model `perplexity/pplx-decider-v1.3:free` idi. Niyet → problem → çelişki → çözüm → karne akışı başarıyla tamamlandı.
+- Vaka ve Jev + TRIZ fikri: YZM379, Dr. Nurettin Şenyer; 7 Aralık 2026 ödev uzatması, vaka 8 ve Ruby Cookbook. Yeni vaka şartnamesi önceki genel akışın yerine esas alınmıştır.
+- [TypeSafe resmi API örneği](https://docs.typesafe.ai/introduction/quickstart) ve [Choice yanıt şeması](https://docs.typesafe.ai/primitives/choice): state/questions → answers/choice/probabilities/confidence.
+- [OpenRouter Decider V1.3 free model sayfası](https://openrouter.ai/perplexity/pplx-decider-v1.3:free): 13 Aralık 2026 tarihinde ücretsiz karar modeli olarak kontrol edildi. Erişim/kota koşulları değişebilir.
 
-Senaryo: Her istekte yeniden hesaplanan raporların gecikmesi; sonuçları RAM'de tutmanın bellek maliyeti; sınırlı kapasite ve TTL önerisi. Bu kontrollü akış testi çözümü niyet içinde açıkça belirtir; bağımsız model doğruluk değerlendirmesi değildir. Terminal girdisinde sırasıyla `1`, `1`, `1`, `h` kullanıldı.
-
-| Adım | Modelin en güçlü adayı | Olasılık | API süresi |
-| --- | --- | --- | --- |
-| Problem | Yavaş yanıt / yüksek gecikme | %99.0 | 757.3 ms |
-| Çelişki | Bellek / kaynak tüketimi artar | %73.4 | 446.5 ms |
-| Çözüm | Sınırlı önbellek + TTL | %99.9 | 437.7 ms |
-
-Gerçek terminal sonucu: `Toplam: 0/30 ceza | Rozet: Çelişki Ustası`. Bunlar tek turda ölçülen değerlerdir; gelecekteki süre veya model doğruluğu garantisi değildir. Anahtar kayda veya repoya eklenmedi.
-
-**Canlı fail-closed kontrolü:** Yazılımla ilgisiz bir çorba seçimi sorusunda model `%95.2 other` döndürdü (547.1 ms). Kullanıcı da `other` seçti. Program tek karar çağrısından sonra durdu, `PUANLANMADI` ve `FAIL-CLOSED` gösterdi; çözüm çağrısı ve rozet üretmedi.
-
-Windows'ta sembolik bağları korumak için Developer Mode açıkken `git -c core.symlinks=true clone REPO_URL` kullanın. Repo içinde CLAUDE.md Git sembolik bağ modunda tutulur. Bireysel ödev için kodu ve araştırmayı okuyup kendi kararlarınızı açıklayabilecek şekilde gözden geçirin.
+Teslim: public repo bağlantısı; 14 Aralık 2026 Pazartesi 09:00. Canlı ölçüm ve Jev gerekliliğine ilişkin yukarıdaki eksikler kapanmadan ödevin tüm koşullarının tamamlandığı iddia edilmez.

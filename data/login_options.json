@@ -1,0 +1,6 @@
+{
+  "normal": "Normal giriş: tanınan cihaz, alışılmış konum ve olağan davranış; belirgin risk sinyali yok.",
+  "new_device": "Yeni cihaz: cihaz ilk kez görülüyor; bunun dışında belirgin saldırı sinyali yok.",
+  "suspicious": "Şüpheli: çok sayıda başarısız deneme, imkansız seyahat veya kötü IP itibarı gibi güçlü risk sinyali. Yeni cihaz da olsa bu sınıf öncelikli.",
+  "other": "Hiçbiri: veriler eksik, çelişkili veya bu üç sınıfa yerleştirmek için yetersiz. Tahmin uydurma."
+}
